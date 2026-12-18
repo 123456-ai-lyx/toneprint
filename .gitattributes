@@ -1,0 +1,5 @@
+*.onnx binary
+*.wasm binary
+*.ogg binary
+*.gz binary
+*.cmd text eol=crlf

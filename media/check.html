@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音纹 1.2 · 格式工具自检</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="panel.css">
+<script src="runtime.js" defer></script>
+<script src="formats.js" defer></script>
+<script src="media.js" defer></script>
+<script src="files.js" defer></script>
+<script src="check.js" defer></script>
+</head>
+<body class="tp-standalone">
+<header><div>
+<div class="tp-logo"><img src="mark.svg" width="38" height="38" alt="">Toneprint <span>音纹</span></div>
+<a href="./">返回格式工具</a>
+</div></header>
+<main class="tp-panel">
+<div class="tp-heading"><h2>格式工具自检</h2><button class="tp-hot" id="start">开始自检</button></div>
+<p>本页会在浏览器内生成一段 2 秒的测试信号，验证识别、转换、解码和 ZIP 打包。不会播放声音或写入磁盘。</p>
+<section class="tp-control"><strong id="status" role="status">准备就绪</strong><ol id="tests" style="list-style-position:inside;line-height:2;margin-top:12px"></ol></section>
+<p class="tp-rule">结果仅适用于本测试信号与当前浏览器。平台专用格式需另用对应的有效样本验证。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音纹曲风分析器 · Toneprint 1.2</title>
+<meta name="description" content="拖入歌曲，分析曲风、BPM、调性、乐器与情绪。支持批量分类、格式转换和本地试听，音频在浏览器中处理。">
+<meta name="theme-color" content="#ff6338">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="media/panel.css">
+<script src="media/runtime.js" defer></script>
+<script src="media/formats.js" defer></script>
+<script src="media/media.js" defer></script>
+<script src="media/files.js" defer></script>
+<script src="media/panel.js" defer></script>
+<script src="analysis.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 2.7v.1"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+</defs></svg>
+<header><div class="wrap row"><a class="brand" href="#home" aria-label="音纹首页"><img src="mark.svg" alt="">Toneprint <span>音纹</span></a>
+<nav class="row nav" aria-label="功能导航">
+<span class="online"><i></i>本机处理 · V1.2</span>
+<button id="navBatch">批量分析</button><button id="navTools">格式工具</button>
+<button id="guide" aria-label="使用说明"><svg><use href="#help"/></svg><span>使用说明</span></button>
+</nav></div></header>
+<main class="wrap">
+<input id="file" type="file" multiple hidden>
+<div id="notice" role="alert" hidden></div>
+<div id="home">
+<section id="drop" class="deck">
+<div class="sleeve"></div>
+<div class="disc" aria-hidden="true"><div class="sticker"><strong>Toneprint</strong><span>STEREO　·　33 ⅓</span></div></div>
+<div class="copy">
+<div class="micro"><b></b>AUDIO ANALYZER</div>
+<h1>曲风分析器</h1>
+<p>拖入歌曲，识别曲风、速度、调性与乐器。</p>
+<div class="entry"><button class="orange choose"><svg><use href="#upload"/></svg>选择音频文件</button>
+<button id="convertHome"><svg><use href="#swap"/></svg>格式转换</button></div>
+<small>支持 NCM、MP3、FLAC、APE 等 · 可多选或拖入文件夹</small>
+</div>
+</section>
+<div class="sectionTitle row"><h2>试试示例曲目</h2><span>点击即可分析</span></div>
+<div class="tracks">
+<button class="track" data-file="vibe-ace"><span class="art one"></span><span class="meta"><strong>Vibe Ace</strong><small>Kevin MacLeod</small></span><time>01:01</time><svg><use href="#arrow"/></svg></button>
+<button class="track" data-file="sugar-plum"><span class="art two"></span><span class="meta"><strong>糖梅仙子之舞</strong><small>Kevin MacLeod</small></span><time>02:00</time><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<div id="tools" hidden>
+<button class="back" id="return">← 返回首页</button>
+<section id="workspace" aria-label="文件处理"></section>
+</div>
+<section class="deck" id="busy" hidden>
+<div class="disc" aria-hidden="true"><div class="sticker"><strong>Toneprint</strong><span>STEREO　·　33 ⅓</span></div></div>
+<div class="copy"><div class="micro"><b></b>ANALYZING</div><h2 id="loadingName"></h2>
+<div class="row"><span role="status" id="stage"></span><output id="percent"></output></div>
+<progress max="100" value="0"></progress><button id="cancel">取消分析</button></div></section>
+<div id="result" hidden>
+<button class="back" id="backList" hidden>← 返回文件列表</button>
+<div class="row titlebar"><h2>分析报告</h2><div class="row actions"><button class="choose">更换歌曲</button><button id="convertResult"><svg><use href="#swap"/></svg>格式转换</button><button id="export" class="black"><svg><use href="#save"/></svg>导出报告</button></div></div>
+<div class="row extracted" id="extracted" hidden><span id="originText"></span><button id="extractNow"><svg><use href="#save"/></svg><span id="extractLabel"></span></button></div>
+<section class="player">
+<div class="row"><button id="play" aria-label="播放"></button><div class="meta"><strong id="song"></strong><small id="info"></small></div><time id="clock"></time></div>
+<audio id="audio" preload="metadata"></audio>
+<div class="wave"><canvas></canvas><input aria-label="播放进度" id="seek" type="range" min="0" max="1000" value="0"></div>
+</section>
+<div class="stats">
+<div><small>首选曲风</small><strong id="primary"></strong></div>
+<div><small>速度 · BPM</small><strong id="bpm"></strong></div>
+<div><small>调性 · KEY</small><strong id="key"></strong></div>
+</div>
+<div class="columns"><section class="box"><div class="row"><h3>曲风匹配</h3><div class="row tabs"><button id="general" aria-pressed="true">大类</button><button id="detail" aria-pressed="false">细分</button></div></div>
+<div id="scores"></div><small>数值为模型平均得分，标签可重叠。低分或相近时请结合听感判断。</small></section>
+<section class="box"><h3>乐器与音色</h3><div id="instruments" class="tags"></div><hr><h3>情绪与主题</h3><div id="moods" class="tags"></div></section></div>
+<p class="note" id="summary"></p>
+</div>
+<footer class="row"><span>音频只在浏览器内处理，不会上传</span><button id="credits">模型与音乐来源 ↗</button></footer>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle"><form method="dialog"><button aria-label="关闭">×</button></form>
+<h2 id="aboutTitle">使用说明</h2>
+<p>单曲可直接拖入首页，或先点示例试听。选择多个文件或拖入文件夹会进入批量分析。单文件最多 200 MB，分析时长为 10 秒到 15 分钟。请使用新版 Edge 或 Chrome。</p>
+<p>在「格式工具」里可先识别真实音轨，再提取原音频或转为 MP3、WAV、FLAC、M4A。转换也接受不足 10 秒的片段。需要单独使用时可打开<a class="standalone-link" href="media/" target="_blank" rel="noreferrer">独立格式工具</a>。</p>
+<p>平台专用文件按版本尝试读取。依赖原客户端授权的文件无法保证兼容。只处理你有权使用的文件。工具不会读取账号数据库或上传歌曲。</p>
+<p class="format-doc"><a href="formats.html" target="_blank" rel="noreferrer">查询 99 种后缀与 51 个实测样本 ↗</a></p>
+<p>批量任务逐首处理，可以停止、重试、查看单曲报告和导出 CSV。按曲风打包会复制已完成项目的原文件，按首选曲风归类，最多 768 MB。下载后再刷新页面，以免丢失结果。</p>
+<p>程序会在全曲分散选取最多 18 个约 2 秒的片段，跳过接近静音的部分。速度与调性取自靠近有效音频中部的最多 45 秒。变速、转调或鼓点不清晰时，可能出现半速、倍速或调性偏差。</p>
+<p>大类与细分由不同模型独立排序，结果可能不一致。分数仅供比较。乐器和情绪为候选标签，无法确认真实的录音乐器。可点击波形试听，并导出文本报告。</p>
+<h3>模型与音乐来源</h3>
+<p><a href="https://essentia.upf.edu/models.html" target="_blank" rel="noreferrer">MTG · Discogs-EffNet 与 Jamendo 分类模型</a>（CC BY-NC-SA 4.0），使用 Essentia.js 与 ONNX Runtime Web。本版本供非商业体验。</p>
+<p>音频处理使用 <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noreferrer">FFmpeg WebAssembly</a>、ncmdump-js、@clamber_l/crypto 和 fflate。所有运算在浏览器内进行。</p>
+<p>Kevin MacLeod 演奏的 <a href="https://freemusicarchive.org/music/Kevin_MacLeod/Jazz_Sampler/Vibe_Ace" target="_blank" rel="noreferrer">Vibe Ace</a> 和 <a href="https://freemusicarchive.org/music/Kevin_MacLeod/Classical_Sampler/Dance_of_the_Sugar_Plum_Fairy" target="_blank" rel="noreferrer">Dance of the Sugar Plum Fairy</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>）。</p>
+<a class="source-link" href="https://github.com/123456-ai-lyx/toneprint#readme" target="_blank" rel="noreferrer">在 GitHub 查看项目说明与源码 ↗</a>
+</dialog>
+</body></html>
