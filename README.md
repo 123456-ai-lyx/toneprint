@@ -1,8 +1,8 @@
-# Toneprint 音纹 1.2
+# toneprint：曲风分析器&格式转换器
 
 [打开曲风分析器](https://123456-ai-lyx.github.io/toneprint/) · [独立格式工具](https://123456-ai-lyx.github.io/toneprint/media/) · [格式兼容表](https://123456-ai-lyx.github.io/toneprint/formats.html)
 
-在浏览器里分析本地歌曲，查看曲风、BPM、调性、乐器和情绪候选，点击波形试听并导出报告。V1.2 将文件识别、音轨读取和转换放进独立的 [media 模块](media/README.md)。只用格式工具时，无需加载曲风模型。
+音纹 V1.2 可在浏览器里分析本地歌曲，查看曲风、BPM、调性、乐器和情绪候选，点击波形试听并导出报告。文件识别、音轨读取和转换由独立的 [media 模块](media/README.md) 处理。只用格式工具时，无需加载曲风模型。
 
 打开网页后，点击示例曲目即可体验，无需注册。首次分析会下载模型，首次转码会下载解码器。你选择的音频只在浏览器内处理。模型限非商业使用。
 
