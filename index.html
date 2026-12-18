@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://123456-ai-lyx.github.io/toneprint/">
 <link rel="sitemap" type="application/xml" href="https://123456-ai-lyx.github.io/toneprint/sitemap.xml">
 <meta property="og:url" content="https://123456-ai-lyx.github.io/toneprint/">
-<meta name="description" content="音纹可在浏览器中识别曲风、BPM、调性、乐器和情绪，支持批量分类、提取音轨和转换 MP3、WAV、FLAC、M4A。歌曲无需上传。">
+<meta name="description" content="用音纹曲风分析器识别歌曲风格、BPM、调性和乐器。可先试两首示例曲目，再按曲风批量整理歌曲，或转换 MP3、WAV、FLAC、M4A 格式。音频只在浏览器里处理，无需上传。">
 <meta property="og:title" content="toneprint：曲风分析器&amp;格式转换器">
 <meta property="og:type" content="website">
 <meta property="og:description" content="在浏览器里分析歌曲、按曲风分类，或批量转换音频格式。歌曲无需上传。">
@@ -50,7 +50,7 @@
 <p>拖入歌曲，识别曲风、速度、调性与乐器。</p>
 <div class="entry"><button class="orange choose"><svg><use href="#upload"/></svg>选择音频文件</button>
 <button id="convertHome"><svg><use href="#swap"/></svg>格式转换</button></div>
-<small>支持 NCM、MP3、FLAC、APE 等 · 可多选或拖入文件夹</small>
+<small>支持 NCM、MP3、FLAC、APE 等，<span>可多选或拖入文件夹</span></small>
 </div>
 </section>
 <div class="sectionTitle row"><h2>试试示例曲目</h2><span>点击即可分析</span></div>
@@ -58,6 +58,13 @@
 <button class="track" data-file="vibe-ace"><span class="art one"></span><span class="meta"><strong>Vibe Ace</strong><small>Kevin MacLeod</small></span><time>01:01</time><svg><use href="#arrow"/></svg></button>
 <button class="track" data-file="sugar-plum"><span class="art two"></span><span class="meta"><strong>糖梅仙子之舞</strong><small>Kevin MacLeod</small></span><time>02:00</time><svg><use href="#arrow"/></svg></button>
 </div>
+<details class="listening-guide">
+<summary>如何看懂曲风分析结果和 BPM？</summary>
+<div>
+<p><strong>曲风匹配</strong>《Vibe Ace》的首选曲风是爵士，得分约 37%。同一段音乐也能匹配“配乐”和“电子”。模型为每个标签单独打分，所以各项相加可以超过 100%。</p>
+<p><strong>节拍速度</strong>BPM 表示每分钟的拍数。《Vibe Ace》约为 <span>130 BPM</span>，古典曲目《糖梅仙子之舞》约为 <span>57 BPM</span>。如果听后者时数出了 <span>114 BPM</span>，试着每隔一拍敲一下，就能跟上 <span>57 BPM</span> 的节奏。</p>
+</div>
+</details>
 </div>
 <div id="tools" hidden>
 <button class="back" id="return">← 返回首页</button>

@@ -32,6 +32,7 @@ h1{font-size:clamp(36px,4.6vw,56px);letter-spacing:1px;margin:16px 0 8px;line-he
 .orange{border-radius:10px;background:var(--accent);color:#151515;padding:15px 27px;font-size:16px;margin:34px 0 14px}
 .orange:hover,#play:hover{background:#ff845f;color:#111;transform:translateY(-1px)}
 .copy small{color:#aaa;font-size:12px}
+.copy small span,.listening-guide p span{white-space:nowrap}
 .sleeve{position:absolute;z-index:-2;right:-10%;top:17%;width:46%;aspect-ratio:1;transform:rotate(14deg);background:repeating-radial-gradient(ellipse at 95% 25%,#ff6637 0 11px,#d94721 12px 13px);border-radius:6px}
 .disc{position:absolute;z-index:-1;width:45%;aspect-ratio:1;right:2%;top:13%;border:5px solid #131313;border-radius:50%;background:repeating-radial-gradient(circle,#1116 0 1px,#fff1 1.5px 2px,#0006 2px 3.5px),conic-gradient(#0e0e0e,#363731 8%,#111 15%,#1b1b1a 25%,#484847 33%,#101010 43%,#191a19 52%,#3b3b39 57%,#101010 66%,#141414 70%,#5b5b59 81%,#181819 90%,#0e0e0e);box-shadow:-16px 22px 38px #0009,0 0 0 1px #666,inset 0 0 0 5px #121212;display:grid;place-items:center;transform:rotate(-16deg)}
 .disc:after,.disc:before{content:'';position:absolute;border-radius:100%;inset:12%;border:4px solid #101010a8;box-shadow:0 1px #ffffff30}
@@ -55,6 +56,15 @@ h1{font-size:clamp(36px,4.6vw,56px);letter-spacing:1px;margin:16px 0 8px;line-he
 .two{background:linear-gradient(125deg,#aab4fa,#ded5fc)}
 .two:after{background:repeating-radial-gradient(ellipse 65% 70% at 85% 70%,transparent 0 3px,#302776 4px 6px);transform:rotate(45deg) scale(1.4)}
 time{font:14px Consolas,monospace;color:var(--mute)}
+.listening-guide{margin-top:14px;font-size:14px}
+.listening-guide summary{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
+.listening-guide summary::-webkit-details-marker{display:none}
+.listening-guide summary::before{content:"";width:7px;height:7px;margin:0 4px 0 2px;border:solid #b5411c;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.listening-guide[open] summary::before{transform:translateY(-2px) rotate(45deg)}
+.listening-guide summary:hover{color:#a3310b}
+.listening-guide>div{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;padding:8px 0 12px;line-height:1.8;color:#51514d}
+.listening-guide strong{display:block;color:var(--ink);margin-bottom:3px}
+@media(max-width:800px){.listening-guide>div{grid-template-columns:1fr}}
 footer{margin:42px 0 25px;border-top:1px solid var(--line);padding-top:20px}
 footer button{font-weight:400}
 #busy .disc{animation:spin 6s linear infinite}
@@ -183,6 +193,6 @@ body.dragging:after{content:'松开以导入文件'}
  .brand{font-size:18px;gap:6px}
  .brand img{width:27px}
  header>.row{gap:6px}
- .deck .copy small{max-width:270px;line-height:1.65}
+ .deck .copy small{max-width:none;line-height:1.65}
 }
 @media(max-width:345px){.nav{gap:8px;font-size:12px}.brand{font-size:17px}.brand img{width:23px}}
